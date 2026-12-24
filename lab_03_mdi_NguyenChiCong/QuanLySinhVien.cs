@@ -1,4 +1,7 @@
-﻿using System;
+﻿using lab_03_mdi_NguyenChiCong;
+using lab_03_mdi_NguyenChiCong.Models;
+using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -23,6 +26,7 @@ namespace QuanLiSinhVien
         };
 
         private string? maSVDangChon = null;
+
 
         public Form1()
         {
@@ -106,7 +110,7 @@ namespace QuanLiSinhVien
             {
                 Name = "Khoa",
                 HeaderText = "Khoa",
-                DataPropertyName = nameof(SinhVien.Khoa),
+                DataPropertyName = nameof(SinhVien.khoa),
                 FillWeight = 21
             });
             dgvSinhVien.Columns.Add(new DataGridViewTextBoxColumn
@@ -128,7 +132,7 @@ namespace QuanLiSinhVien
             lblTongSo.Text = $"Tổng số sinh viên: {danhSachSV.Count}";
 
             var thongKe = danhSachSV
-                .GroupBy(sv => sv.Khoa)
+                .GroupBy(sv => sv.khoa)
                 .Select(g => $"{g.Key}: {g.Count()}");
 
             lblThongKeKhoa.Text = "Thống kê theo Khoa: " + string.Join(" | ", thongKe);
@@ -198,7 +202,7 @@ namespace QuanLiSinhVien
                 HoTen = txtHoTen.Text.Trim(),
                 NgaySinh = dtpNgaySinh.Value.Date,
                 GioiTinh = rdoNu.Checked ? "Nữ" : "Nam",
-                Khoa = cboKhoa.SelectedItem!.ToString()!,
+                khoa = cboKhoa.SelectedItem!.ToString()!,
                 DiemTB = diemTB
             });
 
@@ -224,7 +228,7 @@ namespace QuanLiSinhVien
             rdoNu.Checked = sv.GioiTinh.Equals("Nữ", StringComparison.OrdinalIgnoreCase);
             rdoNam.Checked = !rdoNu.Checked;
 
-            int indexKhoa = cboKhoa.Items.IndexOf(sv.Khoa);
+            int indexKhoa = cboKhoa.Items.IndexOf(sv.khoa);
             cboKhoa.SelectedIndex = indexKhoa >= 0 ? indexKhoa : 0;
 
             txtDiemTB.Text = sv.DiemTB.HasValue ? sv.DiemTB.Value.ToString("0.##") : string.Empty;
@@ -248,7 +252,7 @@ namespace QuanLiSinhVien
             svCanSua.HoTen = txtHoTen.Text.Trim();
             svCanSua.NgaySinh = dtpNgaySinh.Value.Date;
             svCanSua.GioiTinh = rdoNu.Checked ? "Nữ" : "Nam";
-            svCanSua.Khoa = cboKhoa.SelectedItem!.ToString()!;
+            svCanSua.khoa = cboKhoa.SelectedItem!.ToString()!;
             svCanSua.DiemTB = diemTB;
 
             ApDungTimKiem();
@@ -318,10 +322,54 @@ namespace QuanLiSinhVien
             var ketQua = danhSachSV.Where(sv =>
                 (!string.IsNullOrEmpty(sv.MaSV) && sv.MaSV.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase)) ||
                 (!string.IsNullOrEmpty(sv.HoTen) && sv.HoTen.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase)) ||
-                (!string.IsNullOrEmpty(sv.Khoa) && sv.Khoa.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase))
+                (!string.IsNullOrEmpty(sv.khoa) && sv.khoa.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase))
             );
 
             CapNhatHienThi(ketQua);
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            FormThemKhoa formThemKhoa = new FormThemKhoa();
+            if (formThemKhoa.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    using var db = new QLSVDbContext();
+                    db.Khoa.Add(new Khoa { TenKhoa = formThemKhoa.TenKhoaMoi! });
+                    db.SaveChanges();
+                    LayDanhSachKhoa();
+                    MessageBox.Show("Thêm khoa mới thành công!", "Thông báo",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lưu thất bại:\n{ex.Message}", "Lỗi",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void LayDanhSachKhoa()
+        {
+
+        }
+        private void LayDanhSachSinhVien()
+        {
+            try
+            {
+                using var db = new QLSVDbContext();
+                var SinhVienList = db.SinhVien.Include(sv => sv.khoa).ToList();
+                dgvSinhVien.DataSource = SinhVienList;
+                lblTongSo.Text = $"Tổng số sinh viên: {SinhVienList.Count}";
+                lblTrangThai.Text = "Lấy danh sách sinh viên thành công!";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Lấy danh sách sinh viên thất bại:\n{ex.Message}", "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                lblTrangThai.Text = "Lấy danh sách sinh viên thất bại!";
+            }
         }
     }
 }

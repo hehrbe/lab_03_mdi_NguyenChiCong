@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.lblsotinchi = new Label();
-            this.lblmakhoahoc = new Label();
-            this.lbltenkhoahoc = new Label();
+            lblsotinchi = new Label();
+            lblmakhoahoc = new Label();
+            lbltenkhoahoc = new Label();
             textBox1 = new TextBox();
             textBox2 = new TextBox();
             numericUpDown1 = new NumericUpDown();
-            this.btnThem = new Button();
+            btnThem = new Button();
             lbldskhoahoc = new Label();
             listBox1 = new ListBox();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
@@ -42,32 +42,32 @@
             // 
             // lblsotinchi
             // 
-            this.lblsotinchi.AutoSize = true;
-            this.lblsotinchi.Location = new Point(82, 199);
-            this.lblsotinchi.Name = "lblsotinchi";
-            this.lblsotinchi.Size = new Size(70, 15);
-            this.lblsotinchi.TabIndex = 0;
-            this.lblsotinchi.Text = "SỐ TÍN CHỈ:";
-            this.lblsotinchi.Click += this.label1_Click;
+            lblsotinchi.AutoSize = true;
+            lblsotinchi.Location = new Point(82, 199);
+            lblsotinchi.Name = "lblsotinchi";
+            lblsotinchi.Size = new Size(70, 15);
+            lblsotinchi.TabIndex = 0;
+            lblsotinchi.Text = "SỐ TÍN CHỈ:";
+            lblsotinchi.Click += label1_Click;
             // 
             // lblmakhoahoc
             // 
-            this.lblmakhoahoc.AutoSize = true;
-            this.lblmakhoahoc.Location = new Point(82, 58);
-            this.lblmakhoahoc.Name = "lblmakhoahoc";
-            this.lblmakhoahoc.Size = new Size(94, 15);
-            this.lblmakhoahoc.TabIndex = 0;
-            this.lblmakhoahoc.Text = "MÃ KHÓA HỌC:";
+            lblmakhoahoc.AutoSize = true;
+            lblmakhoahoc.Location = new Point(82, 58);
+            lblmakhoahoc.Name = "lblmakhoahoc";
+            lblmakhoahoc.Size = new Size(94, 15);
+            lblmakhoahoc.TabIndex = 0;
+            lblmakhoahoc.Text = "MÃ KHÓA HỌC:";
             // 
             // lbltenkhoahoc
             // 
-            this.lbltenkhoahoc.AutoSize = true;
-            this.lbltenkhoahoc.Location = new Point(82, 129);
-            this.lbltenkhoahoc.Name = "lbltenkhoahoc";
-            this.lbltenkhoahoc.Size = new Size(97, 15);
-            this.lbltenkhoahoc.TabIndex = 0;
-            this.lbltenkhoahoc.Text = "TÊN KHÓA HỌC:";
-            this.lbltenkhoahoc.Click += this.label1_Click;
+            lbltenkhoahoc.AutoSize = true;
+            lbltenkhoahoc.Location = new Point(82, 129);
+            lbltenkhoahoc.Name = "lbltenkhoahoc";
+            lbltenkhoahoc.Size = new Size(97, 15);
+            lbltenkhoahoc.TabIndex = 0;
+            lbltenkhoahoc.Text = "TÊN KHÓA HỌC:";
+            lbltenkhoahoc.Click += label1_Click;
             // 
             // textBox1
             // 
@@ -92,15 +92,16 @@
             // 
             // btnThem
             // 
-            this.btnThem.BackColor = Color.Lime;
-            this.btnThem.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            this.btnThem.ForeColor = SystemColors.ButtonFace;
-            this.btnThem.Location = new Point(346, 186);
-            this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new Size(122, 41);
-            this.btnThem.TabIndex = 3;
-            this.btnThem.Text = "+ Thêm";
-            this.btnThem.UseVisualStyleBackColor = false;
+            btnThem.BackColor = Color.Lime;
+            btnThem.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnThem.ForeColor = SystemColors.ButtonFace;
+            btnThem.Location = new Point(346, 186);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(122, 41);
+            btnThem.TabIndex = 3;
+            btnThem.Text = "+ Thêm";
+            btnThem.UseVisualStyleBackColor = false;
+            btnThem.Click += btnThem_Click;
             // 
             // lbldskhoahoc
             // 
@@ -126,13 +127,13 @@
             ClientSize = new Size(800, 506);
             Controls.Add(listBox1);
             Controls.Add(lbldskhoahoc);
-            Controls.Add(this.btnThem);
+            Controls.Add(btnThem);
             Controls.Add(numericUpDown1);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
-            Controls.Add(this.lblmakhoahoc);
-            Controls.Add(this.lbltenkhoahoc);
-            Controls.Add(this.lblsotinchi);
+            Controls.Add(lblmakhoahoc);
+            Controls.Add(lbltenkhoahoc);
+            Controls.Add(lblsotinchi);
             Name = "Quản_lí_khóa_học";
             Text = "Quản_lí_khóa_học";
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();

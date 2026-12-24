@@ -1,12 +1,20 @@
 using System;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Windows.Forms;
+using lab_03_mdi_NguyenChiCong.Models;
+using Microsoft.EntityFrameworkCore;
 using QuanLiSinhVien;
 
 namespace lab_03_mdi_NguyenChiCong
 {
     public partial class FormChinh : Form
     {
+        private DataGridView dgvSinhVien;
+
+        private Label lblTrangthai;
+        private Label lblTongSo;
+
         public FormChinh()
         {
             InitializeComponent();
@@ -135,10 +143,51 @@ namespace lab_03_mdi_NguyenChiCong
                 );
 
                 if (ketQua == DialogResult.No)
-                {
+                {   
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void FormChinh_Load(object sender, EventArgs e)
+        {
+            LayDanhSachKhoa();
+            LamMoiForm();
+            LayDanhSachSinhVien();
+        }
+
+
+        private void LayDanhSachSinhVien()
+        {
+            try
+            {
+                using var db = new QLSVDbContext();
+                var SinhVienList = db.SinhVien.Include(sv => sv.khoa).ToList();
+                dgvSinhVien.Rows.Clear();
+                foreach (var sv in SinhVienList)
+                {
+                    dgvSinhVien.Rows.Add(sv.MaSV, sv.HoTen, sv.NgaySinh.ToShortDateString(), sv.GioiTinh, sv.khoa ?? "N/A");
+
+                }
+                lblTongSo?.Text = $"Tổng số sinh viên: {SinhVienList.Count}";
+                lblTrangthai?.Text = "Danh sách sinh viên đã được tải thành công.";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Đã xảy ra lỗi khi tải danh sách sinh viên: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                lblTrangthai?.Text = "Lỗi khi tải danh sách sinh viên.";
+            }
+
+        }
+
+        private void LamMoiForm()
+        {
+               
+        }
+
+        private void LayDanhSachKhoa()
+        {
+
         }
     }
 }

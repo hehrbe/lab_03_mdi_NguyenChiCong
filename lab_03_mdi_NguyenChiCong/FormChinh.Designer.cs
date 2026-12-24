@@ -86,33 +86,33 @@
             // sắpXếpTầngToolStripMenuItem
             // 
             sắpXếpTầngToolStripMenuItem.Name = "sắpXếpTầngToolStripMenuItem";
-            sắpXếpTầngToolStripMenuItem.Size = new Size(180, 22);
+            sắpXếpTầngToolStripMenuItem.Size = new Size(151, 22);
             sắpXếpTầngToolStripMenuItem.Text = "Sắp xếp tầng";
             sắpXếpTầngToolStripMenuItem.Click += sắpXếpTầngToolStripMenuItem_Click;
             // 
             // sắpXếpNgangToolStripMenuItem
             // 
             sắpXếpNgangToolStripMenuItem.Name = "sắpXếpNgangToolStripMenuItem";
-            sắpXếpNgangToolStripMenuItem.Size = new Size(180, 22);
+            sắpXếpNgangToolStripMenuItem.Size = new Size(151, 22);
             sắpXếpNgangToolStripMenuItem.Text = "Sắp xếp ngang";
             sắpXếpNgangToolStripMenuItem.Click += sắpXếpNgangToolStripMenuItem_Click;
             // 
             // mnuSapXepDoc
             // 
             mnuSapXepDoc.Name = "mnuSapXepDoc";
-            mnuSapXepDoc.Size = new Size(180, 22);
+            mnuSapXepDoc.Size = new Size(151, 22);
             mnuSapXepDoc.Text = "Sắp xếp dọc";
             mnuSapXepDoc.Click += mnuSapXepDoc_Click;
             // 
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(177, 6);
+            toolStripSeparator2.Size = new Size(148, 6);
             // 
             // dToolStripMenuItem
             // 
             dToolStripMenuItem.Name = "dToolStripMenuItem";
-            dToolStripMenuItem.Size = new Size(180, 22);
+            dToolStripMenuItem.Size = new Size(151, 22);
             dToolStripMenuItem.Text = "Đóng tất cả";
             dToolStripMenuItem.Click += dToolStripMenuItem_Click;
             // 
@@ -137,14 +137,14 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Hệ Thống Quản Lý - HUTECH";
             WindowState = FormWindowState.Maximized;
-           
+            Load += FormChinh_Load;
             menuStrip.ResumeLayout(false);
             menuStrip.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
-        
+
 
         private void quảnLíToolStripMenuItem_Click(object sender, EventArgs e)
         {
